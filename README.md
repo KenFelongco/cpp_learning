@@ -1,17 +1,27 @@
-# cpp_learner
+# C++ Quest
 
-A new Flutter project.
+C++ Quest is a Flutter-based gamified learning app for beginner C++ students.
 
-## Getting Started
+## MVP Goal
 
-This project is a starting point for a Flutter application.
+The first version focuses only on the core learning loop:
 
-A few resources to get you started if this is your first Flutter project:
+Guest/Login → Open Lesson → Complete Lesson → Take Quiz → Open Coding Challenge → Earn XP → Save/Sync Progress
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Phase 0 Status
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Flutter project created
+- Git initialized
+- Hive installed
+- Hive boxes initialized
+- Foundation screen running
+
+## Tech Stack
+
+- Flutter
+- Dart
+- Firebase Authentication
+- Firebase Firestore
+- Hive local storage
+- Riverpod
+- GoRouter
