@@ -1,13 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
+import 'app.dart';
 import 'core/storage/hive_boxes.dart';
+import 'firebase_options.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // Initialize Firebase
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
+  // Initialize Hive local storage
   await Hive.initFlutter();
 
+  // Open required Hive boxes
   await Hive.openBox(HiveBoxes.userBox);
   await Hive.openBox(HiveBoxes.contentBox);
   await Hive.openBox(HiveBoxes.lessonProgressBox);
@@ -16,69 +26,6 @@ Future<void> main() async {
   await Hive.openBox(HiveBoxes.syncQueueBox);
   await Hive.openBox(HiveBoxes.settingsBox);
 
+  // Run the Flutter app
   runApp(const CppQuestApp());
-}
-
-class CppQuestApp extends StatelessWidget {
-  const CppQuestApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'C++ Quest',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorSchemeSeed: Colors.indigo,
-        useMaterial3: true,
-      ),
-      home: const FoundationCheckScreen(),
-    );
-  }
-}
-
-class FoundationCheckScreen extends StatelessWidget {
-  const FoundationCheckScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final openedBoxes = [
-      HiveBoxes.userBox,
-      HiveBoxes.contentBox,
-      HiveBoxes.lessonProgressBox,
-      HiveBoxes.quizAttemptBox,
-      HiveBoxes.challengeAttemptBox,
-      HiveBoxes.syncQueueBox,
-      HiveBoxes.settingsBox,
-    ];
-
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('C++ Quest Foundation'),
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          const Text(
-            'Phase 0 is running.',
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 12),
-          const Text(
-            'Hive local storage has been initialized successfully.',
-          ),
-          const SizedBox(height: 24),
-          const Text(
-            'Opened Hive Boxes:',
-            style: TextStyle(fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 8),
-          for (final box in openedBoxes)
-            ListTile(
-              leading: const Icon(Icons.check_circle),
-              title: Text(box),
-            ),
-        ],
-      ),
-    );
-  }
 }

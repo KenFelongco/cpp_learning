@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "741449619763",
+    "project_id": "cpp-learner-2026",
+    "storage_bucket": "cpp-learner-2026.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:741449619763:android:88881b550d11b4655e0646",
+        "android_client_info": {
+          "package_name": "com.example.cpp_learner"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDTJ6gihFUtl_31WX7DbxAw59wo5IUaiKY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
